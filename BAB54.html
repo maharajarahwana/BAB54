@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BAB54</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>BAB1</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Latihan Kosakata</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  input {
+    width: 90%;
+    padding: 8px;
+    margin-top: 15px;
+  }
+  button {
+    margin-top: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+  }
+  .result {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .wrong { color: red; }
+  .correct { color: green; }
+  ol { text-align:left; max-height:400px; overflow:auto; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2 id="question"></h2>
+  <input type="text" id="answerInput" placeholder="Tulis jawaban di sini">
+  <br>
+  <button id="nextBtn">Selanjutnya</button>
+</div>
+
+<script>
+let questions = [
+{ soal: "산업 안전 및 보건 수칙", jawaban: "aturan keselamatan dan kesehatan kerja" },
+{ soal: "교체", jawaban: "menukar, mengganti" },
+{ soal: "답답하다", jawaban: "frustasi" },
+{ soal: "전원", jawaban: "saklar power" },
+{ soal: "폐질환", jawaban: "sakit paru-paru" },
+{ soal: "스위치 잠금장치", jawaban: "kunci saklar" },
+{ soal: "도록", jawaban: "sehingga, supaya, agar" },
+{ soal: "발판", jawaban: "pijakan kaki" },
+{ soal: "위해", jawaban: "untuk" },
+{ soal: "안전난간", jawaban: "pagar pengaman" },
+{ soal: "대피", jawaban: "mengungsi" },
+{ soal: "설치", jawaban: "memasang" },
+{ soal: "흡연", jawaban: "area merokok" },
+{ soal: "개구부 방호덮개", jawaban: "penutup pelindung bukaan" },
+{ soal: "음식물 섭취를 하지 마시오", jawaban: "jangan makan makanan" },
+{ soal: "안전대 착용", jawaban: "memakai sabuk pengaman" },
+{ soal: "환기 장치를 켜다", jawaban: "menyalakan ventilasi" },
+{ soal: "방호장치 해체 금지", jawaban: "dilarang membongkar perangkat pelindung" },
+{ soal: "화학 물질", jawaban: "bahan kimia" },
+{ soal: "동작 중인", jawaban: "sedang beroperasi" },
+{ soal: "개인 보호구를 착용하다", jawaban: "memakai alat pelindung diri" },
+{ soal: "사고를 막다", jawaban: "mencegah kecelakaan" },
+{ soal: "출입 금지", jawaban: "dilarang keluar masuk" },
+{ soal: "사고를 줄이다", jawaban: "mengurangi kecelakaan" },
+{ soal: "들어가다", jawaban: "masuk" },
+{ soal: "조작하다", jawaban: "mengoperasikan" },
+{ soal: "공사중", jawaban: "sedang diperbaiki" },
+{ soal: "반드시", jawaban: "pastikan" },
+{ soal: "석면", jawaban: "asbes" },
+{ soal: "준수하다", jawaban: "mematuhi" },
+{ soal: "소음", jawaban: "kebisingan" },
+{ soal: "끼이다 / 감기다 / 협착", jawaban: "terjepit" },
+{ soal: "밀폐공간", jawaban: "ruangan tertutup" },
+{ soal: "손이 빨라요", jawaban: "pekerja cepat" },
+{ soal: "귀마개", jawaban: "penyumbat telinga" },
+{ soal: "탈출 사다리", jawaban: "tangga darurat" },
+{ soal: "구조 창문", jawaban: "jendela struktural" },
+{ soal: "산소 부족", jawaban: "kekurangan oksigen" },
+{ soal: "시계 반대 방향", jawaban: "berlawanan arah jarum jam" },
+{ soal: "작업을 중단하다", jawaban: "menghentikan pekerjaan" },
+{ soal: "왼쪽으로 밀면 열리는 문", jawaban: "pintu terbuka saat didorong ke kiri" },
+{ soal: "수칙을 지키다", jawaban: "menaati peraturan" },
+{ soal: "꼭", jawaban: "pastikan" },
+{ soal: "수칙을 어기다", jawaban: "melanggar peraturan" },
+{ soal: "돌리다", jawaban: "berputar" },
+{ soal: "절대 / 무조건", jawaban: "mutlak" },
+{ soal: "시계 방향", jawaban: "searah jarum jam" },
+{ soal: "산업 재해", jawaban: "kecelakaan kerja" },
+{ soal: "구조하다", jawaban: "menyelamatkan" },
+{ soal: "정비", jawaban: "pemeliharaan" },
+{ soal: "오른쪽으로 미끄러져 열리는 문", jawaban: "pintu geser terbuka ke kanan" },
+{ soal: "수리", jawaban: "memperbaiki" },
+{ soal: "비상 망치", jawaban: "palu darurat" },
+{ soal: "왼쪽으로 미끄러져 열리는 문", jawaban: "pintu geser terbuka ke kiri" },
+{ soal: "오른쪽 미닫이 문", jawaban: "pintu geser kanan" },
+{ soal: "왼쪽 미닫이 문", jawaban: "pintu geser kiri" },
+{ soal: "오른쪽으로 당기면 열리는 문", jawaban: "pintu terbuka saat ditarik ke kanan" },
+{ soal: "왼쪽으로 당기면 열리는 문", jawaban: "pintu terbuka saat ditarik ke kiri" },
+{ soal: "유리창을 깨다", jawaban: "memecahkan jendela" },
+{ soal: "관계자", jawaban: "petugas" }
+];
+
+// Acak soal
+questions = questions.sort(() => Math.random() - 0.5);
+
+let index = 0;
+let score = 0;
+let userAnswers = [];
+
+const questionEl = document.getElementById("question");
+const answerInput = document.getElementById("answerInput");
+const nextBtn = document.getElementById("nextBtn");
+const card = document.querySelector(".card");
+
+function showQuestion() {
+  questionEl.textContent = "Soal " + (index + 1) + ": " + questions[index].soal;
+  answerInput.value = "";
+  answerInput.focus();
+}
+
+nextBtn.addEventListener("click", () => {
+  const userAnswer = answerInput.value.trim().toLowerCase();
+  userAnswers[index] = userAnswer; // simpan jawaban sesuai index
+
+  if (userAnswer === questions[index].jawaban) {
+    score++;
+  }
+
+  index++;
+  if (index < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  let answerList = "";
+  questions.forEach((q, i) => {
+    if (userAnswers[i] === q.jawaban) {
+      answerList += `<li>${q.soal} = <span class="correct">${q.jawaban}</span></li>`;
+    } else {
+      answerList += `<li>${q.soal} = <span class="correct">${q.jawaban}</span><br>
+                     Jawaban kamu: <span class="wrong">${userAnswers[i] || "(kosong)"}</span></li>`;
+    }
+  });
+
+  card.innerHTML = `
+    <h2>Hasil</h2>
+    <p class="result">Nilai: ${score} / ${questions.length}</p>
+    <hr>
+    <p>Kunci Jawaban:</p>
+    <ol>${answerList}</ol>
+  `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
